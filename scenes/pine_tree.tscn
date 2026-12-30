@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dw80lvpu4d7m4"]
+
+[ext_resource type="Script" uid="uid://be3p4koa4h5oy" path="res://scripts/resource_node.gd" id="1_uj23i"]
+[ext_resource type="PackedScene" uid="uid://cdpv1vv36y5m" path="res://scenes/wood.tscn" id="2_05o1w"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_l0rll"]
+radius = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l0rll"]
+albedo_color = Color(0.6117647, 0.3254902, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_uj23i"]
+top_radius = 0.3
+bottom_radius = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uj23i"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_l0rll"]
+top_radius = 0.0
+bottom_radius = 1.5
+height = 2.5
+
+[node name="PineTree" type="StaticBody3D" unique_id=1626120758]
+script = ExtResource("1_uj23i")
+drop_scene = ExtResource("2_05o1w")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1238630506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_l0rll")
+
+[node name="Trunk" type="MeshInstance3D" parent="." unique_id=869968460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_l0rll")
+mesh = SubResource("CylinderMesh_uj23i")
+
+[node name="Leaves" type="MeshInstance3D" parent="." unique_id=38778263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+material_override = SubResource("StandardMaterial3D_uj23i")
+mesh = SubResource("CylinderMesh_l0rll")

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://wccwft1l3k7"]
+
+[ext_resource type="Script" uid="uid://c8o1jtg10aa11" path="res://scripts/pickup.gd" id="1_hmdus"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bmt60"]
+size = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bmt60"]
+size = Vector3(0.35, 0.3, 0.35)
+
+[node name="Stone" type="Area3D" unique_id=1162147019]
+script = ExtResource("1_hmdus")
+item_name = "stone"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1109617122]
+shape = SubResource("BoxShape3D_bmt60")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=115515229]
+mesh = SubResource("BoxMesh_bmt60")

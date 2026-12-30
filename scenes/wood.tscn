@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cdpv1vv36y5m"]
+
+[ext_resource type="Script" uid="uid://c8o1jtg10aa11" path="res://scripts/pickup.gd" id="1_lm0if"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i5xfd"]
+size = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lm0if"]
+albedo_color = Color(0.6117647, 0.3254902, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i5xfd"]
+size = Vector3(0.6, 0.25, 0.25)
+
+[node name="Wood" type="Area3D" unique_id=802735199]
+script = ExtResource("1_lm0if")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=108096155]
+shape = SubResource("BoxShape3D_i5xfd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=563642401]
+material_override = SubResource("StandardMaterial3D_lm0if")
+mesh = SubResource("BoxMesh_i5xfd")
