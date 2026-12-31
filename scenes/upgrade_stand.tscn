@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cdqs0fgkbv38s"]
+
+[ext_resource type="Script" uid="uid://bv6c7dopj1b7m" path="res://scripts/upgrade_stand.gd" id="1_xtrlk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hqo0f"]
+size = Vector3(1.2, 1.5, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hqo0f"]
+albedo_color = Color(0.57254905, 0.24705882, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xtrlk"]
+size = Vector3(1.2, 1.5, 1)
+
+[node name="UpgradeStand" type="StaticBody3D" unique_id=1623877549]
+script = ExtResource("1_xtrlk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=932350279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_hqo0f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1978596307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+material_override = SubResource("StandardMaterial3D_hqo0f")
+mesh = SubResource("BoxMesh_xtrlk")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=258860518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+billboard = 1

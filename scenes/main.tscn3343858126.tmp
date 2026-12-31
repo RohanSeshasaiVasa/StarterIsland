@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://byid42oclfwmu"]
+
+[ext_resource type="PackedScene" uid="uid://cwjqymovmpdoj" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://bvwk05yaffkls" path="res://scripts/main.gd" id="1_tefeu"]
+[ext_resource type="PackedScene" uid="uid://cl5utes25fnx5" path="res://scenes/expansion.tscn" id="2_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://dw80lvpu4d7m4" path="res://scenes/pine_tree.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://br84ckfhlawwf" path="res://scenes/rock.tscn" id="3_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://djg82dpnspnlg" path="res://scenes/shop.tscn" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cdqs0fgkbv38s" path="res://scenes/upgrade_stand.tscn" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bn3in0fmvi7e8" path="res://scenes/house.tscn" id="8_tipki"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sgp6g"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_o5qli"]
+sky_material = SubResource("ProceduralSkyMaterial_sgp6g")
+
+[sub_resource type="Environment" id="Environment_0wfyh"]
+background_mode = 2
+sky = SubResource("Sky_o5qli")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wfyh"]
+albedo_color = Color(0.41960785, 0.6666667, 0.29411766, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sgp6g"]
+size = Vector3(40, 2, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o5qli"]
+size = Vector3(40, 2, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sgp6g"]
+albedo_color = Color(0.18039216, 0.5254902, 0.67058825, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sugp2"]
+size = Vector2(500, 500)
+
+[node name="Main" type="Node3D" unique_id=1112950671]
+script = ExtResource("1_tefeu")
+expansion_scene = ExtResource("2_o6xl0")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1373137834]
+environment = SubResource("Environment_0wfyh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1732646636]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Island" type="StaticBody3D" parent="." unique_id=1387285757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Island" unique_id=894461538]
+material_override = SubResource("StandardMaterial3D_0wfyh")
+mesh = SubResource("BoxMesh_sgp6g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Island" unique_id=1411751546]
+shape = SubResource("BoxShape3D_o5qli")
+
+[node name="Sea" type="MeshInstance3D" parent="." unique_id=1074388063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
+material_override = SubResource("StandardMaterial3D_sgp6g")
+mesh = SubResource("PlaneMesh_sugp2")
+
+[node name="Player" parent="." unique_id=156144844 instance=ExtResource("1_o5qli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Tree1" parent="." unique_id=1626120758 instance=ExtResource("2_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -6)
+
+[node name="Tree2" parent="." unique_id=1707326172 instance=ExtResource("2_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 1)
+
+[node name="Tree3" parent="." unique_id=92091124 instance=ExtResource("2_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.98167, 0, 1.6237459)
+
+[node name="Tree4" parent="." unique_id=1586203059 instance=ExtResource("2_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3077488, 0, -10.610966)
+
+[node name="Tree5" parent="." unique_id=1351900252 instance=ExtResource("2_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 7)
+
+[node name="Tree6" parent="." unique_id=2092717841 instance=ExtResource("2_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5877857, 0, 10.061312)
+
+[node name="Rock1" parent="." unique_id=1377631382 instance=ExtResource("3_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -9)
+
+[node name="Rock2" parent="." unique_id=1682441398 instance=ExtResource("3_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 9)
+
+[node name="Rock3" parent="." unique_id=1144336913 instance=ExtResource("3_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.247444, 0, 9)
+
+[node name="Rock4" parent="." unique_id=598084407 instance=ExtResource("3_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.247444, 0, -11.057329)
+
+[node name="Shop" parent="." unique_id=445571194 instance=ExtResource("4_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -5)
+
+[node name="UpgradeStand1" parent="." unique_id=1623877549 instance=ExtResource("5_tbgi4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, -5)
+
+[node name="UpgradeStand2" parent="." unique_id=111489952 instance=ExtResource("5_tbgi4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, -5)
+upgrade = "boots"
+
+[node name="UpgradeStand3" parent="." unique_id=675916938 instance=ExtResource("5_tbgi4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, -5)
+upgrade = "backpack"
+
+[node name="UpgradeStand4" parent="." unique_id=792738546 instance=ExtResource("5_tbgi4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0, -5)
+upgrade = "land"
+
+[node name="UpgradeStand" parent="." unique_id=839089451 instance=ExtResource("5_tbgi4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -2)
+upgrade = "pickaxe"
+
+[node name="House" parent="." unique_id=427884662 instance=ExtResource("8_tipki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 3)

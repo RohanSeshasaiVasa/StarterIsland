@@ -4,6 +4,8 @@ extends StaticBody3D
 @export var drop_scene: PackedScene
 @export var drop_count := 3
 @export var respawn_time := 20.0
+@export var respawns := true
+@export_enum("axe", "pickaxe") var tool_type: String = "axe"
 
 var health := 0
 
@@ -18,7 +20,12 @@ func hit(damage: int) -> void:
 	for i in drop_count:
 		var drop = drop_scene.instantiate()
 		get_parent().add_child(drop)
-		drop.global_position = global_position + Vector3(randf_range(-1, 1), 0.3, randf_range(-1, 1))
+		var angle := randf() * TAU
+		drop.global_position = global_position + Vector3(cos(angle) * 1.3, 0.3, sin(angle) * 1.3)
+		
+	if not respawns:
+		queue_free()
+		return
 		
 	visible = false
 	$CollisionShape3D.disabled = true

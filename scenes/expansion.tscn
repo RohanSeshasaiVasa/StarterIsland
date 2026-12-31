@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cl5utes25fnx5"]
+
+[ext_resource type="PackedScene" uid="uid://dw80lvpu4d7m4" path="res://scenes/pine_tree.tscn" id="1_5cac3"]
+[ext_resource type="PackedScene" uid="uid://br84ckfhlawwf" path="res://scenes/rock.tscn" id="2_1nstf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2xfej"]
+albedo_color = Color(0.41960785, 0.6666667, 0.29411766, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2xfej"]
+size = Vector3(20, 2, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_akj8l"]
+size = Vector3(20, 2, 30)
+
+[node name="Expansion" type="Node3D" unique_id=380139497]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1606730460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1270575596]
+material_override = SubResource("StandardMaterial3D_2xfej")
+mesh = SubResource("BoxMesh_2xfej")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=765142263]
+shape = SubResource("BoxShape3D_akj8l")
+
+[node name="Tree1" parent="." unique_id=1626120758 instance=ExtResource("1_5cac3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -8)
+
+[node name="Tree2" parent="." unique_id=481710874 instance=ExtResource("1_5cac3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="Tree3" parent="." unique_id=990331439 instance=ExtResource("1_5cac3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 9)
+
+[node name="Rock1" parent="." unique_id=1377631382 instance=ExtResource("2_1nstf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -10)
+
+[node name="Rock2" parent="." unique_id=1623372289 instance=ExtResource("2_1nstf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="Rock3" parent="." unique_id=1367256714 instance=ExtResource("2_1nstf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 10)

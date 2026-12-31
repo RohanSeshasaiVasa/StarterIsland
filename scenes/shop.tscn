@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://djg82dpnspnlg"]
+
+[ext_resource type="Script" uid="uid://mpycweqtyym5" path="res://scripts/shop.gd" id="1_lx5au"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bdmwb"]
+size = Vector3(4, 3, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xfvoa"]
+albedo_color = Color(1, 0.5568628, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lx5au"]
+size = Vector3(3, 2, 2)
+
+[node name="Shop" type="StaticBody3D" unique_id=445571194]
+script = ExtResource("1_lx5au")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=981278379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_bdmwb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1380931905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_xfvoa")
+mesh = SubResource("BoxMesh_lx5au")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1204652757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+billboard = 1
+text = "SHOP [E]"

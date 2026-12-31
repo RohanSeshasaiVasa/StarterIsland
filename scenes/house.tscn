@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bn3in0fmvi7e8"]
+
+[ext_resource type="Script" uid="uid://45mbcrclips0" path="res://scripts/house.gd" id="1_d7po0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x8wvn"]
+size = Vector3(0.8, 1.2, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mek2u"]
+albedo_color = Color(0.6117647, 0.3254902, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d7po0"]
+size = Vector3(0.8, 1.2, 0.2)
+
+[node name="House" type="StaticBody3D" unique_id=427884662]
+script = ExtResource("1_d7po0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1932358152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_x8wvn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2023321066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+material_override = SubResource("StandardMaterial3D_mek2u")
+mesh = SubResource("BoxMesh_d7po0")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1466327778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+billboard = 1
